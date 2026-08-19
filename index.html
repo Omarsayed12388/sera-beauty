@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sera Beauty clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --paper: #FAF8F3;
+            --panel-bg: #F1EDE4;
+            --ink: #1C1B19;
+            --ink-soft: #6B6863;
+            --accent: #3D3A8C;
+            --accent-soft: #EDECF9;
+            --line: #E4E1D8;
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+             :root {
+                --paper: #15140F;
+                --panel-bg: #1C1A14;
+                --ink: #F3F1EA;
+                --ink-soft: #A6A399;
+                --accent: #A6A2E8;
+                --accent-soft: #26234A;
+                --line: #332F26;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .page {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        
+        .avatar-wrapper {
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto 16px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--line);
+            background: var(--panel-bg);
+        }
+        
+        .avatar {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .handle {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 6px;
+            direction: ltr;
+        }
+        
+        .sub-handle {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink);
+            margin: 0 0 12px;
+        }
+        
+        .bio {
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin: 0 0 24px;
+            line-height: 1.6;
+        }
+        
+        .tab-switch {
+            position: relative;
+            display: flex;
+            background: var(--accent);
+            border-radius: 9999px;
+            padding: 4px;
+            margin-bottom: 16px;
+            height: 48px;
+        }
+        
+        .tab-thumb {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: calc(50% - 4px);
+            height: 40px;
+            background: var(--paper);
+            border-radius: 9999px;
+            transition: right .25s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+        
+        .tab-thumb.shop {
+            right: 50%;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--paper);
+            border-radius: 9999px;
+            transition: color .25s ease;
+        }
+        
+        .tab-btn.active {
+            color: var(--ink);
+        }
+        
+        .section-panel {
+            background: var(--panel-bg);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            text-align: right;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .product-card {
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            background: var(--paper);
+        }
+        
+        .product-media {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 10px 12px 12px;
+        }
+        
+        .product-name {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 0 2px;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+        
+        .product-order {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 8px 6px;
+            background: var(--accent);
+            color: var(--paper);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--paper);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: border-color .15s ease, background .15s ease;
+        }
+        
+        .link:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        
+        .link .icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        
+        footer {
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--ink-soft);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="avatar-wrapper">
+            <img src="photo8.jpg" class="avatar" alt="Sera Beauty Clinic Logo">
+        </div>
+
+        <div class="handle">@serabeauty11</div>
+        <div class="sub-handle">مركز للتجميل والتغذيه والشعر</div>
+        <p class="bio">"Healthy skin, beautiful hair, confident you."</p>
+
+        <div class="tab-switch">
+            <div class="tab-thumb" id="tabThumb"></div>
+            <button class="tab-btn active" id="btnLinks" type="button">لينكات</button>
+            <button class="tab-btn" id="btnShop" type="button">المتجر</button>
+        </div>
+
+        <div class="section-panel" id="tabLinks">
+            <div class="links" id="links"></div>
+        </div>
+
+        <div class="section-panel" id="tabShop" style="display:none">
+            <div class="products" id="products"></div>
+        </div>
+
+        <footer>© 2026 omar elkardasy</footer>
+    </div>
+
+    <script>
+        const whatsappNumber = '201034190171';
+        const targetEmail = 'serabeautyclinic@gmail.com';
+
+        const products = [{
+            name: 'VALDO ANTI-AGING SERUM',
+            price: '450 جنيه',
+            image: 'photo1.jpg'
+        }, {
+            name: 'SPLEET FACIAL CLEANSER',
+            price: '250 جنيه',
+            image: 'photo6.jpg'
+        }, {
+            name: 'SPLEET EXFOLIATING CREAM',
+            price: '120 جنيه',
+            image: 'photo2.jpg'
+        }, {
+            name: 'VALDO BODY LOTION',
+            price: '350 جنيه',
+            image: 'photo3.jpg'
+        }, {
+            name: 'VALDO SUNSCREEN LOTION',
+            price: '450 جنيه',
+            image: 'photo4.jpg'
+        }, {
+            name: 'VALDO MOISTURIZING CREAM',
+            price: '120 جنيه',
+            image: 'photo5.jpg'
+        }, {
+            name: 'SPLEET WHITENING CREAM',
+            price: '250 جنيه',
+            image: 'photo7.jpg'
+        }];
+
+        const productsContainer = document.getElementById('products');
+        products.forEach(p => {
+            const media = p.image ?
+                `<img class="product-media" src="${p.image}" alt="${p.name}">` :
+                `<div class="product-media">${p.name.charAt(0)}</div>`;
+            const message = encodeURIComponent(`مرحبا، عايز أطلب: ${p.name}`);
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                ${media}
+                <div class="product-info">
+                  <p class="product-name">${p.name}</p>
+                  <p class="product-price">${p.price}</p>
+                  <a class="product-order" href="https://wa.me/${whatsappNumber}?text=${message}" target="_blank" rel="noopener noreferrer">اطلب على واتساب</a>
+                </div>
+            `;
+            productsContainer.appendChild(card);
+        });
+
+        const links = [{
+            label: 'فيسبوك',
+            url: 'https://www.facebook.com/share/1JuVRkZRXa/',
+            icon: 'M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z'
+        }, {
+            label: 'انستجرام',
+            url: 'https://www.instagram.com/sera.beauty.clinic?igsh=MTFnMmZueHVoOHhnYQ==',
+            icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'
+        }, {
+            label: 'واتساب',
+            url: 'https://wa.me/201034190171',
+            icon: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 22c-1.937 0-3.834-.522-5.494-1.51l-.394-.234-4.088 1.072 1.09-3.99-.257-.409A9.936 9.936 0 0 1 2.05 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm0-21C6.5 1 2.05 5.451 2.05 11c0 1.905.53 3.75 1.532 5.36L2 22l5.803-1.522A10.955 10.955 0 0 0 12.05 22c5.55 0 10-4.451 10-10 0-5.549-4.45-10-10-10z'
+        }, {
+            label: 'رقم التليفون',
+            url: 'tel:+201034190171',
+            icon: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'
+        }, {
+            label: 'تليجرام',
+            url: 'https://t.me/+201034190171',
+            icon: 'M11.994 2C6.47 2 2 6.47 2 12s4.47 10 9.994 10C17.52 22 22 17.53 22 12S17.53 2 11.994 2zm4.962 7.203-1.65 7.777c-.124.557-.454.694-.92.432l-2.54-1.873-1.225 1.18c-.136.136-.25.25-.51.25l.182-2.583 4.7-4.25c.204-.182-.045-.284-.316-.102l-5.81 3.658-2.5-.782c-.544-.17-.554-.544.114-.805l9.78-3.77c.454-.165.85.11.7.868z'
+        }, {
+            label: 'تيك توك',
+            url: 'https://www.tiktok.com/@sera.beauty09?_r=1&_t=ZS-98xstNuMVzZ',
+            icon: 'M9 0h3.6c.2 1.4 1 2.7 2.1 3.6 1 .8 2.3 1.3 3.6 1.4v3.5c-1.4 0-2.8-.3-4-1-.4-.2-.8-.5-1.2-.8v7.4c0 1.9-.7 3.7-2 5-1.4 1.4-3.4 2-5.3 1.8-1.7-.2-3.3-1.1-4.3-2.5C.4 16.9-.1 15 .2 13.2c.4-2.2 2-4 4-4.8 1.1-.4 2.3-.5 3.5-.3v3.7c-.5-.2-1.1-.3-1.7-.2-1 .2-1.9.9-2.3 1.8-.4.9-.4 2 0 2.9.4.9 1.3 1.6 2.3 1.8 1 .2 2.1-.1 2.9-.8.7-.6 1.1-1.5 1.1-2.5V0z'
+        }, {
+            label: 'إيميل',
+            url: `https://mail.google.com/mail/?view=cm&fs=1&to=${targetEmail}`,
+            icon: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z'
+        }, {
+            label: 'الموقع',
+            url: 'https://maps.app.goo.gl/RPugQbQeF7AfDv2Y7?g_st=ac',
+            icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'
+        }];
+
+        const container = document.getElementById('links');
+        links.forEach(l => {
+            const a = document.createElement('a');
+            a.href = l.url;
+            a.className = 'link';
+
+            if (!l.url.startsWith('tel:')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            }
+
+            a.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="${l.icon}"/></svg><span>${l.label}</span>`;
+            container.appendChild(a);
+        });
+
+        const btnLinks = document.getElementById('btnLinks');
+        const btnShop = document.getElementById('btnShop');
+        const thumb = document.getElementById('tabThumb');
+        const panelLinks = document.getElementById('tabLinks');
+        const panelShop = document.getElementById('tabShop');
+
+        function showTab(tab) {
+            const isShop = tab === 'shop';
+            thumb.classList.toggle('shop', isShop);
+            btnShop.classList.toggle('active', isShop);
+            btnLinks.classList.toggle('active', !isShop);
+            panelShop.style.display = isShop ? '' : 'none';
+            panelLinks.style.display = isShop ? 'none' : '';
+        }
+        btnLinks.addEventListener('click', () => showTab('links'));
+        btnShop.addEventListener('click', () => showTab('shop'));
+    </script>
+</body>
+
+</html>
