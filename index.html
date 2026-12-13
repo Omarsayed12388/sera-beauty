@@ -9,116 +9,133 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-         :root {
-            --paper: #FAF8F3;
-            --panel-bg: #F1EDE4;
-            --ink: #1C1B19;
-            --ink-soft: #6B6863;
-            --accent: #3D3A8C;
-            --accent-soft: #EDECF9;
-            --line: #E4E1D8;
-            --radius: 16px;
-            --radius-lg: 24px;
+        :root {
+            color-scheme: light;
+            --sand: #E2C89A;
+            --ink: #4A2F16;
+            --ink-soft: #6B4F2D;
+            --brown: #6B4423;
+            --bronze: #A9763C;
+            --cream: #FFFBF2;
+            --line: rgba(107, 68, 35, 0.22);
+            --grad: linear-gradient(135deg, #5E3B1C 0%, #8F5F31 60%, #6B4423 100%);
+            --radius: 18px;
         }
-        
-        @media (prefers-color-scheme: dark) {
-             :root {
-                --paper: #15140F;
-                --panel-bg: #1C1A14;
-                --ink: #F3F1EA;
-                --ink-soft: #A6A399;
-                --accent: #A6A2E8;
-                --accent-soft: #26234A;
-                --line: #332F26;
-            }
-        }
-        
+
         * {
             box-sizing: border-box;
         }
-        
+
         body {
             margin: 0;
             min-height: 100vh;
-            background: var(--paper);
+            background: var(--sand);
             color: var(--ink);
             font-family: 'Tajawal', sans-serif;
             display: flex;
             justify-content: center;
-            padding: 40px 20px;
+            padding: 0 0 40px;
         }
-        
+
+        /* Blurred logo as the page backdrop (Linktree-style) */
+        .bg {
+            position: fixed;
+            inset: -40px;
+            background: url('photo8.jpg') center / cover no-repeat;
+            filter: blur(26px) saturate(1.15);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(226, 200, 154, 0.45);
+            z-index: -1;
+        }
+
         .page {
             width: 100%;
-            max-width: 420px;
+            max-width: 480px;
             text-align: center;
         }
-        
+
+        .page> :not(.avatar-wrapper) {
+            margin-left: 16px;
+            margin-right: 16px;
+        }
+
+        /* The whole logo fills the top, edge to edge */
         .avatar-wrapper {
             width: 100%;
-            max-width: 280px;
-            margin: 0 auto 16px;
-            border-radius: var(--radius-lg);
+            margin: 0 0 20px;
+            border-radius: 0 0 34px 34px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--line);
-            background: var(--panel-bg);
+            box-shadow: 0 14px 34px rgba(74, 47, 22, 0.35);
+            background: var(--sand);
         }
-        
+
         .avatar {
             width: 100%;
             height: auto;
             display: block;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
         }
-        
+
         .handle {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
-            margin: 0 0 6px;
+            margin-top: 0;
+            margin-bottom: 4px;
             direction: ltr;
-        }
-        
-        .sub-handle {
-            font-size: 15px;
-            font-weight: 500;
+            letter-spacing: .5px;
             color: var(--ink);
-            margin: 0 0 12px;
         }
-        
+
+        .sub-handle {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-top: 0;
+            margin-bottom: 6px;
+        }
+
         .bio {
             font-size: 13px;
             color: var(--ink-soft);
-            margin: 0 0 24px;
+            margin-top: 0;
+            margin-bottom: 22px;
             line-height: 1.6;
+            font-style: italic;
         }
-        
+
         .tab-switch {
             position: relative;
             display: flex;
-            background: var(--accent);
+            background: var(--brown);
             border-radius: 9999px;
             padding: 4px;
             margin-bottom: 16px;
-            height: 48px;
+            height: 50px;
+            box-shadow: 0 6px 16px rgba(74, 47, 22, .3);
         }
-        
+
         .tab-thumb {
             position: absolute;
             top: 4px;
             right: 4px;
             width: calc(50% - 4px);
-            height: 40px;
-            background: var(--paper);
+            height: 42px;
+            background: var(--cream);
             border-radius: 9999px;
             transition: right .25s ease;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
         }
-        
+
         .tab-thumb.shop {
             right: 50%;
         }
-        
+
         .tab-btn {
             flex: 1;
             position: relative;
@@ -132,44 +149,40 @@
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            color: var(--paper);
+            color: #F3E3C3;
             border-radius: 9999px;
             transition: color .25s ease;
         }
-        
+
         .tab-btn.active {
-            color: var(--ink);
+            color: var(--brown);
         }
-        
+
         .section-panel {
-            background: var(--panel-bg);
-            border: 1.5px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 16px;
             text-align: right;
         }
-        
+
         .products {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
-        
+
         .product-card {
-            border: 1.5px solid var(--line);
             border-radius: var(--radius);
             overflow: hidden;
             text-align: right;
             display: flex;
             flex-direction: column;
-            background: var(--paper);
+            background: var(--cream);
+            box-shadow: 0 6px 18px rgba(74, 47, 22, .18);
         }
-        
+
         .product-media {
             width: 100%;
             aspect-ratio: 1/1;
-            background: var(--accent-soft);
-            color: var(--accent);
+            background: #F1E2BF;
+            color: var(--bronze);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -177,70 +190,87 @@
             font-weight: 700;
             object-fit: cover;
         }
-        
+
         .product-info {
             padding: 10px 12px 12px;
         }
-        
+
         .product-name {
             font-size: 13px;
             font-weight: 700;
             margin: 0 0 2px;
             line-height: 1.4;
+            color: var(--ink);
         }
-        
+
         .product-price {
             font-size: 13px;
-            color: var(--accent);
+            color: var(--bronze);
             font-weight: 700;
             margin: 0 0 10px;
         }
-        
+
         .product-order {
             display: block;
             width: 100%;
             text-align: center;
-            padding: 8px 6px;
-            background: var(--accent);
-            color: var(--paper);
+            padding: 9px 6px;
+            background: var(--grad);
+            color: var(--cream);
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 700;
             text-decoration: none;
         }
-        
+
         .links {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
-        
+
+        /* Linktree-style full-width buttons */
         .link {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            background: var(--paper);
-            border: 1.5px solid var(--line);
-            border-radius: var(--radius);
+            justify-content: center;
+            position: relative;
+            padding: 16px 52px;
+            background: var(--cream);
+            border-radius: 9999px;
             color: var(--ink);
             text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: border-color .15s ease, background .15s ease;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(74, 47, 22, .18);
+            transition: transform .15s ease, box-shadow .15s ease;
         }
-        
+
         .link:hover {
-            border-color: var(--accent);
-            background: var(--accent-soft);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 10px 22px rgba(74, 47, 22, .28);
         }
-        
+
+        .link .icon-wrap {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .link .icon {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            color: var(--cream);
         }
-        
+
         footer {
             margin-top: 32px;
             font-size: 12px;
@@ -250,6 +280,7 @@
 </head>
 
 <body>
+    <div class="bg"></div>
     <div class="page">
         <div class="avatar-wrapper">
             <img src="photo8.jpg" class="avatar" alt="Sera Beauty Clinic Logo">
@@ -374,7 +405,7 @@
                 a.rel = 'noopener noreferrer';
             }
 
-            a.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="${l.icon}"/></svg><span>${l.label}</span>`;
+            a.innerHTML = `<span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="${l.icon}"/></svg></span><span>${l.label}</span>`;
             container.appendChild(a);
         });
 
