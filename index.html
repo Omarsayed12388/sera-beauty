@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,9 @@
     <title>Sera Beauty clinic</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
@@ -19,6 +21,7 @@
             --cream: #FFFBF2;
             --line: rgba(107, 68, 35, 0.22);
             --grad: linear-gradient(135deg, #5E3B1C 0%, #8F5F31 60%, #6B4423 100%);
+            --wa: #25D366;
             --radius: 18px;
         }
 
@@ -31,13 +34,16 @@
             min-height: 100vh;
             background: var(--sand);
             color: var(--ink);
-            font-family: 'Tajawal', sans-serif;
+            font-family: 'Poppins', 'Tajawal', sans-serif;
             display: flex;
             justify-content: center;
-            padding: 0 0 40px;
+            padding: 0 0 120px;
         }
 
-        /* Blurred logo as the page backdrop (Linktree-style) */
+        html[lang="ar"] body {
+            font-family: 'Tajawal', 'Poppins', sans-serif;
+        }
+
         .bg {
             position: fixed;
             inset: -40px;
@@ -65,8 +71,8 @@
             margin-right: 16px;
         }
 
-        /* The whole logo fills the top, edge to edge */
         .avatar-wrapper {
+            position: relative;
             width: 100%;
             margin: 0 0 20px;
             border-radius: 0 0 34px 34px;
@@ -81,6 +87,37 @@
             display: block;
             aspect-ratio: 1 / 1;
             object-fit: cover;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            display: flex;
+            direction: ltr;
+            padding: 3px;
+            border-radius: 9999px;
+            background: rgba(94, 59, 28, .88);
+            box-shadow: 0 4px 14px rgba(74, 47, 22, .3);
+        }
+
+        .lang-switch button {
+            border: none;
+            background: transparent;
+            color: #F3E3C3;
+            font-family: 'Tajawal', 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .lang-switch button.active {
+            background: var(--cream);
+            color: var(--brown);
         }
 
         .handle {
@@ -108,6 +145,7 @@
             margin-bottom: 22px;
             line-height: 1.6;
             font-style: italic;
+            direction: ltr;
         }
 
         .tab-switch {
@@ -124,16 +162,16 @@
         .tab-thumb {
             position: absolute;
             top: 4px;
-            right: 4px;
+            inset-inline-start: 4px;
             width: calc(50% - 4px);
             height: 42px;
             background: var(--cream);
             border-radius: 9999px;
-            transition: right .25s ease;
+            transition: inset-inline-start .25s ease;
         }
 
-        .tab-thumb.shop {
-            right: 50%;
+        .tab-thumb.links {
+            inset-inline-start: 50%;
         }
 
         .tab-btn {
@@ -159,7 +197,7 @@
         }
 
         .section-panel {
-            text-align: right;
+            text-align: start;
         }
 
         .products {
@@ -171,7 +209,7 @@
         .product-card {
             border-radius: var(--radius);
             overflow: hidden;
-            text-align: right;
+            text-align: start;
             display: flex;
             flex-direction: column;
             background: var(--cream);
@@ -193,6 +231,9 @@
 
         .product-info {
             padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .product-name {
@@ -201,6 +242,12 @@
             margin: 0 0 2px;
             line-height: 1.4;
             color: var(--ink);
+            direction: ltr;
+            text-align: start;
+        }
+
+        html[dir="rtl"] .product-name {
+            text-align: right;
         }
 
         .product-price {
@@ -210,17 +257,52 @@
             margin: 0 0 10px;
         }
 
-        .product-order {
+        .product-actions {
+            margin-top: auto;
+        }
+
+        .add-btn {
             display: block;
             width: 100%;
             text-align: center;
             padding: 9px 6px;
             background: var(--grad);
             color: var(--cream);
+            border: none;
             border-radius: 10px;
+            font-family: inherit;
             font-size: 12px;
             font-weight: 700;
-            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #F1E2BF;
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .stepper button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            background: var(--grad);
+            color: var(--cream);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .stepper span {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
         }
 
         .links {
@@ -229,7 +311,6 @@
             gap: 12px;
         }
 
-        /* Linktree-style full-width buttons */
         .link {
             display: flex;
             align-items: center;
@@ -253,7 +334,7 @@
 
         .link .icon-wrap {
             position: absolute;
-            right: 10px;
+            inset-inline-start: 10px;
             top: 50%;
             transform: translateY(-50%);
             width: 36px;
@@ -276,148 +357,828 @@
             font-size: 12px;
             color: var(--ink-soft);
         }
+
+        /* Floating cart bar + WhatsApp button */
+        .floating {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .floating>* {
+            pointer-events: auto;
+        }
+
+        .cart-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            height: 56px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--grad);
+            color: var(--cream);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(74, 47, 22, .4);
+        }
+
+        .cart-bar.empty-bar {
+            background: var(--cream);
+            color: var(--brown);
+        }
+
+        .cart-bar svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .cart-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wa-fab {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--wa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+        }
+
+        .wa-fab svg {
+            width: 30px;
+            height: 30px;
+            color: #fff;
+        }
+
+        .wa-fab {
+            position: fixed;
+            left: 10px;
+            top: calc(100vh - 150px);
+            z-index: 25;
+            isolation: isolate;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            cursor: grab;
+            animation: wa-wiggle 3s ease-in-out infinite;
+        }
+
+        .wa-fab.snap {
+            transition: left .25s ease, top .25s ease;
+        }
+
+        .wa-fab.dragging {
+            cursor: grabbing;
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        .wa-fab.dragging::before {
+            animation: none;
+            opacity: 0;
+        }
+
+        .wa-fab::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: var(--wa);
+            z-index: -1;
+            animation: wa-pulse 2s ease-out infinite;
+        }
+
+        @keyframes wa-pulse {
+            0% {
+                transform: scale(1);
+                opacity: .6;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes wa-wiggle {
+
+            0%,
+            55%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            62% {
+                transform: translateY(-10px) rotate(-12deg);
+            }
+
+            70% {
+                transform: translateY(0) rotate(10deg);
+            }
+
+            78% {
+                transform: translateY(-5px) rotate(-6deg);
+            }
+
+            86% {
+                transform: translateY(0) rotate(3deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .wa-fab,
+            .wa-fab::before {
+                animation: none;
+            }
+        }
+
+        /* Cart sheet */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(46, 30, 14, .55);
+            z-index: 30;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .overlay[hidden] {
+            display: none;
+        }
+
+        .sheet {
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: var(--cream);
+            border-radius: 26px 26px 0 0;
+            padding: 18px 16px 22px;
+            text-align: start;
+        }
+
+        .sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .sheet-head h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--ink);
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #F1E2BF;
+            color: var(--brown);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .cart-item img {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #F1E2BF;
+        }
+
+        .cart-item .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item .name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            direction: ltr;
+            text-align: start;
+        }
+
+        html[dir="rtl"] .cart-item .name {
+            text-align: right;
+        }
+
+        .cart-item .line-price {
+            font-size: 12px;
+            color: var(--bronze);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .cart-item .stepper {
+            width: 104px;
+            flex-shrink: 0;
+        }
+
+        .cart-item .stepper button {
+            width: 28px;
+            height: 28px;
+            font-size: 16px;
+        }
+
+        .sec-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 16px 0 8px;
+        }
+
+        .field {
+            display: block;
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 16px;
+            resize: none;
+        }
+
+        .field:focus {
+            outline: none;
+            border-color: var(--bronze);
+        }
+
+        .field.invalid {
+            border-color: #C0392B;
+            background: #FFF3F1;
+        }
+
+        .pay-opts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .pay-opt {
+            border: 1.5px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 12px 4px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+            cursor: pointer;
+        }
+
+        .pay-opt.active {
+            background: var(--grad);
+            border-color: transparent;
+            color: var(--cream);
+        }
+
+        .pay-info {
+            margin-top: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #F1E2BF;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--ink);
+        }
+
+        .pay-info .handle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 8px 0;
+            padding: 8px 10px;
+            background: #fff;
+            border-radius: 10px;
+            direction: ltr;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .pay-info .mini-btn {
+            border: none;
+            background: var(--grad);
+            color: var(--cream);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pay-info a.open-app {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            background: var(--grad);
+            color: var(--cream);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-msg {
+            min-height: 18px;
+            margin: 10px 0 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #C0392B;
+            text-align: center;
+        }
+
+        .send-btn {
+            margin-top: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--ink-soft);
+            padding: 24px 0;
+            font-size: 14px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 14px 0;
+        }
+
+        .send-btn {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            border-radius: 9999px;
+            background: var(--wa);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .send-btn.disabled {
+            opacity: .5;
+            pointer-events: none;
+        }
+
+        .clear-btn {
+            display: block;
+            margin: 12px auto 0;
+            border: none;
+            background: none;
+            color: var(--ink-soft);
+            font-family: inherit;
+            font-size: 13px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
     </style>
 </head>
 
 <body>
     <div class="bg"></div>
+
     <div class="page">
         <div class="avatar-wrapper">
             <img src="photo8.jpg" class="avatar" alt="Sera Beauty Clinic Logo">
+            <div class="lang-switch" id="langSwitch">
+                <button type="button" data-lang="ar">عربي</button>
+                <button type="button" data-lang="en">English</button>
+            </div>
         </div>
 
         <div class="handle">@serabeauty11</div>
-        <div class="sub-handle">مركز سيرا للتجميل والعناية بالبشرة والشعر</div>
+        <div class="sub-handle" data-i18n="subhandle"></div>
         <p class="bio">"Healthy skin, beautiful hair, confident you."</p>
 
         <div class="tab-switch">
             <div class="tab-thumb" id="tabThumb"></div>
-            <button class="tab-btn active" id="btnLinks" type="button">لينكات</button>
-            <button class="tab-btn" id="btnShop" type="button">المتجر</button>
+            <button class="tab-btn active" id="btnShop" type="button" data-i18n="tabShop"></button>
+            <button class="tab-btn" id="btnLinks" type="button" data-i18n="tabLinks"></button>
         </div>
 
-        <div class="section-panel" id="tabLinks">
+        <div class="section-panel" id="tabLinks" style="display:none">
             <div class="links" id="links"></div>
         </div>
 
-        <div class="section-panel" id="tabShop" style="display:none">
+        <div class="section-panel" id="tabShop">
             <div class="products" id="products"></div>
         </div>
 
         <footer>© 2026 omar elkardasy</footer>
     </div>
 
+    <div class="floating">
+        <button class="cart-bar" id="cartBar" type="button">
+            <span class="left">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                </svg>
+                <span id="cartBarLabel"></span>
+            </span>
+            <span id="cartBarTotal"></span>
+        </button>
+    </div>
+
+    <a class="wa-fab" draggable="false" id="waFab" href="#" target="_blank" rel="noopener noreferrer"
+        aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 22c-1.937 0-3.834-.522-5.494-1.51l-.394-.234-4.088 1.072 1.09-3.99-.257-.409A9.936 9.936 0 0 1 2.05 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm0-21C6.5 1 2.05 5.451 2.05 11c0 1.905.53 3.75 1.532 5.36L2 22l5.803-1.522A10.955 10.955 0 0 0 12.05 22c5.55 0 10-4.451 10-10 0-5.549-4.45-10-10-10z" />
+        </svg>
+    </a>
+
+    <div class="overlay" id="overlay" hidden>
+        <div class="sheet" role="dialog" aria-modal="true">
+            <div class="sheet-head">
+                <h2 data-i18n="cartTitle"></h2>
+                <button class="close-btn" id="closeBtn" type="button" aria-label="Close">✕</button>
+            </div>
+            <div id="cartList"></div>
+            <div id="checkout">
+                <div class="total-row"><span data-i18n="total"></span><span id="cartTotal"></span></div>
+
+                <div class="sec-title" data-i18n="detailsTitle"></div>
+                <input class="field" id="fName" type="text" autocomplete="name" data-i18n-ph="phName">
+                <input class="field" id="fPhone" type="tel" dir="ltr" autocomplete="tel" data-i18n-ph="phPhone">
+                <textarea class="field" id="fAddress" rows="2" autocomplete="street-address"
+                    data-i18n-ph="phAddress"></textarea>
+
+                <div class="sec-title" data-i18n="payTitle"></div>
+                <div class="pay-opts" id="payOpts">
+                    <button class="pay-opt" type="button" data-pay="cod" data-i18n="payCod"></button>
+                    <button class="pay-opt" type="button" data-pay="vodafone" data-i18n="payVodafone"></button>
+                    <button class="pay-opt" type="button" data-pay="instapay" data-i18n="payInsta"></button>
+                </div>
+                <div class="pay-info" id="payInfo"></div>
+
+                <div class="form-msg" id="formMsg"></div>
+                <a class="send-btn" id="sendBtn" href="#" target="_blank" rel="noopener noreferrer"
+                    data-i18n="send"></a>
+                <button class="clear-btn" id="clearBtn" type="button" data-i18n="clear"></button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const whatsappNumber = '201034190171';
         const targetEmail = 'serabeautyclinic@gmail.com';
 
-        const products = [{
-            name: 'VALDO ANTI-AGING SERUM',
-            price: '450 جنيه',
-            image: 'photo1.jpg'
-        }, {
-            name: 'SPLEET FACIAL CLEANSER',
-            price: '250 جنيه',
-            image: 'photo6.jpg'
-        }, {
-            name: 'SPLEET EXFOLIATING CREAM',
-            price: '120 جنيه',
-            image: 'photo2.jpg'
-        }, {
-            name: 'VALDO BODY LOTION',
-            price: '350 جنيه',
-            image: 'photo3.jpg'
-        }, {
-            name: 'VALDO SUNSCREEN LOTION',
-            price: '450 جنيه',
-            image: 'photo4.jpg'
-        }, {
-            name: 'VALDO MOISTURIZING CREAM',
-            price: '120 جنيه',
-            image: 'photo5.jpg'
-        }, {
-            name: 'SPLEET WHITENING CREAM',
-            price: '250 جنيه',
-            image: 'photo7.jpg'
-        }];
+        const I18N = {
+            en: {
+                subhandle: 'Sera Center for Beauty, Skin & Hair Care',
+                tabShop: 'Shop', tabLinks: 'Links',
+                add: 'Add to cart', cartView: 'View cart', cartTitle: 'Your cart',
+                total: 'Total', send: 'Send order on WhatsApp', clear: 'Clear cart',
+                empty: 'Your cart is empty', cur: 'EGP',
+                waHello: 'Hello, I would like to ask about your products',
+                orderHello: 'Hello, I would like to order:',
+                detailsTitle: 'Delivery details', phName: 'Full name', phPhone: 'Phone number', phAddress: 'Delivery address',
+                payTitle: 'Payment method', payCod: 'Cash on delivery', payVodafone: 'Vodafone Cash', payInsta: 'InstaPay',
+                codHint: 'Pay in cash when you receive your order.',
+                transferHint: 'Transfer {total}, then send the payment screenshot to us on WhatsApp after sending your order.',
+                openVodafone: 'Open Vodafone Cash', openInsta: 'Open InstaPay', copy: 'Copy', copied: 'Copied ✓',
+                fillRequired: 'Please fill in your name, phone number and address.',
+                mItems: 'Order items', mQty: 'Qty', mCustomer: 'Customer details',
+                mName: 'Name', mPhone: 'Phone', mAddress: 'Address', mPay: 'Payment',
+                mCod: 'Cash on delivery', mTransfer: 'transfer (I will send the screenshot)',
+                facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', phone: 'Call Us',
+                telegram: 'Telegram', tiktok: 'TikTok', email: 'Email', location: 'Location'
+            },
+            ar: {
+                subhandle: 'مركز سيرا للتجميل والعناية بالبشرة والشعر',
+                tabShop: 'المتجر', tabLinks: 'لينكات',
+                add: 'أضف للسلة', cartView: 'عرض السلة', cartTitle: 'سلة المشتريات',
+                total: 'الإجمالي', send: 'ابعت الطلب على واتساب', clear: 'تفريغ السلة',
+                empty: 'السلة فاضية', cur: 'جنيه',
+                waHello: 'مرحبا، عايز أستفسر عن منتجاتكم',
+                orderHello: 'مرحبا، عايز أطلب:',
+                detailsTitle: 'بيانات التوصيل', phName: 'الاسم بالكامل', phPhone: 'رقم التليفون', phAddress: 'عنوان التوصيل',
+                payTitle: 'طريقة الدفع', payCod: 'الدفع عند الاستلام', payVodafone: 'فودافون كاش', payInsta: 'إنستا باي',
+                codHint: 'هتدفع كاش لما الطلب يوصلك.',
+                transferHint: 'حوّل {total}، وبعد ما تبعت الطلب ابعتلنا صورة التحويل على واتساب.',
+                openVodafone: 'افتح فودافون كاش', openInsta: 'افتح إنستا باي', copy: 'نسخ', copied: 'تم النسخ ✓',
+                fillRequired: 'من فضلك اكتب اسمك ورقم تليفونك وعنوانك.',
+                mItems: 'المنتجات', mQty: 'الكمية', mCustomer: 'بيانات العميل',
+                mName: 'الاسم', mPhone: 'التليفون', mAddress: 'العنوان', mPay: 'الدفع',
+                mCod: 'الدفع عند الاستلام', mTransfer: 'تحويل (هبعت صورة التحويل)',
+                facebook: 'فيسبوك', instagram: 'انستجرام', whatsapp: 'واتساب', phone: 'رقم التليفون',
+                telegram: 'تليجرام', tiktok: 'تيك توك', email: 'إيميل', location: 'الموقع'
+            }
+        };
 
-        const productsContainer = document.getElementById('products');
-        products.forEach(p => {
-            const media = p.image ?
-                `<img class="product-media" src="${p.image}" alt="${p.name}">` :
-                `<div class="product-media">${p.name.charAt(0)}</div>`;
-            const message = encodeURIComponent(`مرحبا، عايز أطلب: ${p.name}`);
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                ${media}
-                <div class="product-info">
-                  <p class="product-name">${p.name}</p>
-                  <p class="product-price">${p.price}</p>
-                  <a class="product-order" href="https://wa.me/${whatsappNumber}?text=${message}" target="_blank" rel="noopener noreferrer">اطلب على واتساب</a>
-                </div>
-            `;
-            productsContainer.appendChild(card);
-        });
+        const products = [
+            { name: 'VALDO ANTI-AGING SERUM', price: 450, image: 'photo1.jpg' },
+            { name: 'SPLEET FACIAL CLEANSER', price: 250, image: 'photo6.jpg' },
+            { name: 'SPLEET EXFOLIATING CREAM', price: 120, image: 'photo2.jpg' },
+            { name: 'VALDO BODY LOTION', price: 350, image: 'photo3.jpg' },
+            { name: 'VALDO SUNSCREEN LOTION', price: 450, image: 'photo4.jpg' },
+            { name: 'VALDO MOISTURIZING CREAM', price: 120, image: 'photo5.jpg' },
+            { name: 'SPLEET WHITENING CREAM', price: 250, image: 'photo7.jpg' }
+        ];
 
         const links = [{
-            label: 'فيسبوك',
+            key: 'facebook',
             url: 'https://www.facebook.com/share/1JuVRkZRXa/',
             icon: 'M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z'
         }, {
-            label: 'انستجرام',
+            key: 'instagram',
             url: 'https://www.instagram.com/sera.beauty.clinic?igsh=MTFnMmZueHVoOHhnYQ==',
             icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'
         }, {
-            label: 'واتساب',
+            key: 'whatsapp',
             url: 'https://wa.me/201034190171',
             icon: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 22c-1.937 0-3.834-.522-5.494-1.51l-.394-.234-4.088 1.072 1.09-3.99-.257-.409A9.936 9.936 0 0 1 2.05 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm0-21C6.5 1 2.05 5.451 2.05 11c0 1.905.53 3.75 1.532 5.36L2 22l5.803-1.522A10.955 10.955 0 0 0 12.05 22c5.55 0 10-4.451 10-10 0-5.549-4.45-10-10-10z'
         }, {
-            label: 'رقم التليفون',
+            key: 'phone',
             url: 'tel:+201034190171',
             icon: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'
         }, {
-            label: 'تليجرام',
+            key: 'telegram',
             url: 'https://t.me/+201034190171',
             icon: 'M11.994 2C6.47 2 2 6.47 2 12s4.47 10 9.994 10C17.52 22 22 17.53 22 12S17.53 2 11.994 2zm4.962 7.203-1.65 7.777c-.124.557-.454.694-.92.432l-2.54-1.873-1.225 1.18c-.136.136-.25.25-.51.25l.182-2.583 4.7-4.25c.204-.182-.045-.284-.316-.102l-5.81 3.658-2.5-.782c-.544-.17-.554-.544.114-.805l9.78-3.77c.454-.165.85.11.7.868z'
         }, {
-            label: 'تيك توك',
+            key: 'tiktok',
             url: 'https://www.tiktok.com/@sera.beauty09?_r=1&_t=ZS-98xstNuMVzZ',
             icon: 'M9 0h3.6c.2 1.4 1 2.7 2.1 3.6 1 .8 2.3 1.3 3.6 1.4v3.5c-1.4 0-2.8-.3-4-1-.4-.2-.8-.5-1.2-.8v7.4c0 1.9-.7 3.7-2 5-1.4 1.4-3.4 2-5.3 1.8-1.7-.2-3.3-1.1-4.3-2.5C.4 16.9-.1 15 .2 13.2c.4-2.2 2-4 4-4.8 1.1-.4 2.3-.5 3.5-.3v3.7c-.5-.2-1.1-.3-1.7-.2-1 .2-1.9.9-2.3 1.8-.4.9-.4 2 0 2.9.4.9 1.3 1.6 2.3 1.8 1 .2 2.1-.1 2.9-.8.7-.6 1.1-1.5 1.1-2.5V0z'
         }, {
-            label: 'إيميل',
+            key: 'email',
             url: `https://mail.google.com/mail/?view=cm&fs=1&to=${targetEmail}`,
             icon: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z'
         }, {
-            label: 'الموقع',
+            key: 'location',
             url: 'https://maps.app.goo.gl/w6gDNEkrWzV9VMi88',
             icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'
         }];
 
-        const container = document.getElementById('links');
-        links.forEach(l => {
-            const a = document.createElement('a');
-            a.href = l.url;
-            a.className = 'link';
+        let lang = 'en';
+        try { lang = localStorage.getItem('sera_lang') === 'ar' ? 'ar' : 'en'; } catch (e) { }
+        let cart = {};
+        try { cart = JSON.parse(localStorage.getItem('sera_cart') || '{}') || {}; } catch (e) { cart = {}; }
+        Object.keys(cart).forEach(k => { if (!products[k] || !(cart[k] > 0)) delete cart[k]; });
 
-            if (!l.url.startsWith('tel:')) {
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-            }
+        let cust = { name: '', phone: '', address: '' };
+        try { cust = Object.assign(cust, JSON.parse(localStorage.getItem('sera_cust') || '{}')); } catch (e) { }
+        let payMethod = 'cod';
+        try { payMethod = localStorage.getItem('sera_pay') || 'cod'; } catch (e) { }
+        if (!['cod', 'vodafone', 'instapay'].includes(payMethod)) payMethod = 'cod';
 
-            a.innerHTML = `<span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="${l.icon}"/></svg></span><span>${l.label}</span>`;
-            container.appendChild(a);
+        const PAY = {
+            vodafone: { url: 'http://vf.eg/vfcash?id=mt&qrId=pR9bhS', open: 'openVodafone' },
+            instapay: { url: 'https://ipn.eg/S/sarahalla/instapay/3ihipQ', open: 'openInsta', handle: 'sarahalla@instapay' }
+        };
+
+        const t = k => I18N[lang][k];
+        const fmt = n => n.toLocaleString('en-US');
+        const money = n => `${fmt(n)} ${t('cur')}`;
+        const $ = id => document.getElementById(id);
+
+        function saveCart() { try { localStorage.setItem('sera_cart', JSON.stringify(cart)); } catch (e) { } }
+        function setQty(i, q) {
+            if (q <= 0) delete cart[i]; else cart[i] = q;
+            saveCart();
+            renderCart();
+        }
+        const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+        const cartTotal = () => Object.keys(cart).reduce((s, i) => s + products[i].price * cart[i], 0);
+
+        function renderProducts() {
+            $('products').innerHTML = products.map((p, i) => {
+                const q = cart[i] || 0;
+                const actions = q
+                    ? `<div class="stepper"><button type="button" data-act="dec" data-i="${i}">−</button><span>${q}</span><button type="button" data-act="inc" data-i="${i}">+</button></div>`
+                    : `<button class="add-btn" type="button" data-act="inc" data-i="${i}">${t('add')}</button>`;
+                return `<div class="product-card">
+                    <img class="product-media" src="${p.image}" alt="${p.name}">
+                    <div class="product-info">
+                        <p class="product-name">${p.name}</p>
+                        <p class="product-price">${money(p.price)}</p>
+                        <div class="product-actions">${actions}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function orderMessage() {
+            const bar = '━━━━━━━━━━━━';
+            const items = Object.keys(cart).map((i, n) => {
+                const p = products[i], q = cart[i];
+                return `${n + 1}) *${p.name}*\n    ${t('mQty')}: ${q} × ${money(p.price)} = ${money(p.price * q)}`;
+            });
+            const pay = payMethod === 'cod' ? t('mCod') : `${t(payMethod === 'vodafone' ? 'payVodafone' : 'payInsta')} - ${t('mTransfer')}`;
+            return [
+                `${t('orderHello')}`,
+                '',
+                bar,
+                `🛍️ *${t('mItems')}*`,
+                bar,
+                items.join('\n\n'),
+                '',
+                bar,
+                `💰 *${t('total')}: ${money(cartTotal())}*`,
+                bar,
+                '',
+                `📋 *${t('mCustomer')}*`,
+                `👤 ${t('mName')}: ${cust.name.trim()}`,
+                `📞 ${t('mPhone')}: ${cust.phone.trim()}`,
+                `📍 ${t('mAddress')}: ${cust.address.trim()}`,
+                `💳 ${t('mPay')}: ${pay}`
+            ].join('\n');
+        }
+
+        function custValid() {
+            return cust.name.trim().length > 1 && cust.phone.replace(/\D/g, '').length >= 10 && cust.address.trim().length > 4;
+        }
+
+        function updateSend() {
+            const has = Object.keys(cart).length > 0;
+            const send = $('sendBtn');
+            send.classList.toggle('disabled', !has);
+            send.href = has ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(orderMessage())}` : '#';
+        }
+
+        function renderPay() {
+            document.querySelectorAll('#payOpts .pay-opt').forEach(b => b.classList.toggle('active', b.dataset.pay === payMethod));
+            const box = $('payInfo');
+            if (payMethod === 'cod') { box.innerHTML = t('codHint'); return; }
+            const p = PAY[payMethod];
+            const handle = p.handle ? `<div class="handle-row"><span>${p.handle}</span><button class="mini-btn" type="button" data-copy="${p.handle}">${t('copy')}</button></div>` : '';
+            box.innerHTML = `${t('transferHint').replace('{total}', '<b>' + money(cartTotal()) + '</b>')}${handle}<a class="open-app" href="${p.url}" target="_blank" rel="noopener noreferrer">${t(p.open)}</a>`;
+        }
+
+        function renderCart() {
+            const count = cartCount();
+            $('cartBar').classList.toggle('empty-bar', count === 0);
+            $('cartBarLabel').textContent = `${t('cartView')} (${count})`;
+            $('cartBarTotal').textContent = count ? money(cartTotal()) : '';
+            $('cartTotal').textContent = money(cartTotal());
+
+            const keys = Object.keys(cart);
+            $('cartList').innerHTML = keys.length ? keys.map(i => `
+                <div class="cart-item">
+                    <img src="${products[i].image}" alt="">
+                    <div class="info">
+                        <div class="name">${products[i].name}</div>
+                        <div class="line-price">${money(products[i].price * cart[i])}</div>
+                    </div>
+                    <div class="stepper"><button type="button" data-act="dec" data-i="${i}">−</button><span>${cart[i]}</span><button type="button" data-act="inc" data-i="${i}">+</button></div>
+                </div>`).join('') : `<div class="empty">${t('empty')}</div>`;
+
+            $('checkout').style.display = keys.length ? '' : 'none';
+            updateSend();
+            renderPay();
+            $('clearBtn').style.display = keys.length ? '' : 'none';
+            if (!keys.length && !$('overlay').hidden) closeSheet();
+            renderProducts();
+        }
+
+        function renderLinks() {
+            const container = $('links');
+            container.innerHTML = '';
+            links.forEach(l => {
+                const a = document.createElement('a');
+                a.href = l.url;
+                a.className = 'link';
+                if (!l.url.startsWith('tel:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+                a.innerHTML = `<span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="${l.icon}"/></svg></span><span>${t(l.key)}</span>`;
+                container.appendChild(a);
+            });
+        }
+
+        function applyLang() {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+            document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            $('waFab').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t('waHello'))}`;
+            renderLinks();
+            renderCart();
+        }
+
+        function openSheet() { $('overlay').hidden = false; document.body.style.overflow = 'hidden'; }
+        function closeSheet() { $('overlay').hidden = true; document.body.style.overflow = ''; }
+
+        document.querySelectorAll('#langSwitch button').forEach(b => b.addEventListener('click', () => {
+            if (lang === b.dataset.lang) return;
+            lang = b.dataset.lang;
+            try { localStorage.setItem('sera_lang', lang); } catch (e) { }
+            applyLang();
+        }));
+
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-act]');
+            if (!b) return;
+            const i = b.dataset.i;
+            setQty(i, (cart[i] || 0) + (b.dataset.act === 'inc' ? 1 : -1));
         });
 
-        const btnLinks = document.getElementById('btnLinks');
-        const btnShop = document.getElementById('btnShop');
-        const thumb = document.getElementById('tabThumb');
-        const panelLinks = document.getElementById('tabLinks');
-        const panelShop = document.getElementById('tabShop');
+        $('fName').value = cust.name; $('fPhone').value = cust.phone; $('fAddress').value = cust.address;
+        [['fName', 'name'], ['fPhone', 'phone'], ['fAddress', 'address']].forEach(([id, key]) => {
+            $(id).addEventListener('input', () => {
+                cust[key] = $(id).value;
+                $(id).classList.remove('invalid');
+                $('formMsg').textContent = '';
+                try { localStorage.setItem('sera_cust', JSON.stringify(cust)); } catch (e) { }
+                updateSend();
+            });
+        });
 
+        $('payOpts').addEventListener('click', e => {
+            const b = e.target.closest('[data-pay]');
+            if (!b) return;
+            payMethod = b.dataset.pay;
+            try { localStorage.setItem('sera_pay', payMethod); } catch (err) { }
+            renderPay();
+            updateSend();
+        });
+
+        $('payInfo').addEventListener('click', e => {
+            const b = e.target.closest('[data-copy]');
+            if (!b) return;
+            const done = () => { b.textContent = t('copied'); setTimeout(() => { b.textContent = t('copy'); }, 1500); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(b.dataset.copy).then(done, done);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = b.dataset.copy; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (err) { }
+                ta.remove(); done();
+            }
+        });
+
+        $('sendBtn').addEventListener('click', e => {
+            if (!Object.keys(cart).length) { e.preventDefault(); return; }
+            if (custValid()) return;
+            e.preventDefault();
+            $('fName').classList.toggle('invalid', cust.name.trim().length <= 1);
+            $('fPhone').classList.toggle('invalid', cust.phone.replace(/\D/g, '').length < 10);
+            $('fAddress').classList.toggle('invalid', cust.address.trim().length <= 4);
+            $('formMsg').textContent = t('fillRequired');
+            const first = document.querySelector('.field.invalid');
+            if (first) first.focus();
+        });
+
+        $('cartBar').addEventListener('click', openSheet);
+        $('closeBtn').addEventListener('click', closeSheet);
+        $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeSheet(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+        $('clearBtn').addEventListener('click', () => { cart = {}; saveCart(); renderCart(); });
+
+        const btnLinks = $('btnLinks'), btnShop = $('btnShop'), thumb = $('tabThumb');
+        const panelLinks = $('tabLinks'), panelShop = $('tabShop');
         function showTab(tab) {
             const isShop = tab === 'shop';
-            thumb.classList.toggle('shop', isShop);
+            thumb.classList.toggle('links', !isShop);
             btnShop.classList.toggle('active', isShop);
             btnLinks.classList.toggle('active', !isShop);
             panelShop.style.display = isShop ? '' : 'none';
@@ -425,6 +1186,62 @@
         }
         btnLinks.addEventListener('click', () => showTab('links'));
         btnShop.addEventListener('click', () => showTab('shop'));
+
+        // Draggable WhatsApp button: move it anywhere, it snaps to the nearest side
+        (function () {
+            const fab = $('waFab'), SIZE = 56, M = 10;
+            let pos = { side: 'l', y: null };
+            try { pos = JSON.parse(localStorage.getItem('sera_wa_pos2')) || pos; } catch (e) { }
+            const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+            const maxX = () => window.innerWidth - SIZE - M;
+            const maxY = () => window.innerHeight - SIZE - M;
+            function place(x, y) {
+                fab.style.left = clamp(x, M, maxX()) + 'px';
+                fab.style.top = clamp(y, M, maxY()) + 'px';
+            }
+            function placeSaved() {
+                place(pos.side === 'l' ? M : maxX(), pos.y === null ? maxY() - 78 : clamp(pos.y, 0, 1) * (window.innerHeight - SIZE));
+            }
+            placeSaved();
+            window.addEventListener('resize', placeSaved);
+
+            let startX, startY, offX, offY, moved = false, active = false, swallowClick = false;
+            fab.addEventListener('pointerdown', e => {
+                active = true; moved = false;
+                const r = fab.getBoundingClientRect();
+                startX = e.clientX; startY = e.clientY;
+                offX = e.clientX - r.left; offY = e.clientY - r.top;
+                fab.classList.remove('snap');
+                fab.setPointerCapture(e.pointerId);
+            });
+            fab.addEventListener('pointermove', e => {
+                if (!active) return;
+                if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
+                moved = true;
+                fab.classList.add('dragging');
+                place(e.clientX - offX, e.clientY - offY);
+            });
+            function end(e) {
+                if (!active) return;
+                active = false;
+                fab.classList.remove('dragging');
+                if (moved) {
+                    swallowClick = true;
+                    const r = fab.getBoundingClientRect();
+                    pos = { side: r.left + SIZE / 2 < window.innerWidth / 2 ? 'l' : 'r', y: clamp(r.top / (window.innerHeight - SIZE), 0, 1) };
+                    try { localStorage.setItem('sera_wa_pos2', JSON.stringify(pos)); } catch (err) { }
+                    fab.classList.add('snap');
+                    placeSaved();
+                }
+            }
+            fab.addEventListener('pointerup', end);
+            fab.addEventListener('pointercancel', end);
+            fab.addEventListener('click', e => {
+                if (swallowClick) { e.preventDefault(); swallowClick = false; }
+            });
+        })();
+
+        applyLang();
     </script>
 </body>
 
